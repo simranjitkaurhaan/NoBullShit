@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>$NOBULLSHIT - The No Bullshit Bull</title>
+  <meta name="description" content="No Rugs. No Scams. Just Gains. The ultimate Solana meme coin engineered for the bullish stampede. 100% transparent, LP burned, 0% tax.">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="logo.png">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Custom Interactive Cursor Elements -->
+  <div class="custom-cursor-dot"></div>
+  <div class="custom-cursor-glow"></div>
+
+  <!-- Interactive Dynamic Canvas Background -->
+  <canvas id="particles-canvas"></canvas>
+  <div class="grid-overlay"></div>
+  
+  <!-- Floating Glowing Orbs -->
+  <div class="floating-orbs-container">
+    <div class="orb orb-red"></div>
+    <div class="orb orb-gold"></div>
+    <div class="orb orb-charcoal"></div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-brand">
+        <img src="logo.png" alt="$NOBULLSHIT Logo" class="nav-logo">
+        <span class="brand-text font-accent">NO<span class="red-text">BULL</span>SHIT</span>
+      </a>
+      
+      <nav class="nav-menu">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#the-bull" class="nav-link">The Bull</a>
+        <a href="#tokenomics" class="nav-link">Tokenomics</a>
+        <a href="#roadmap" class="nav-link">Roadmap</a>
+        <a href="#transparency" class="nav-link">Transparency</a>
+        <a href="#community" class="nav-link">Community</a>
+      </nav>
+      
+      <div class="nav-actions">
+        <!-- Replaced Lucide icons with solid inline SVGs to fix the missing Twitter box bug -->
+        <a href="https://t.me/NoBullShitSol" target="_blank" class="social-icon-btn" aria-label="Telegram">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </a>
+        <a href="https://tinyurl.com/5n7bszh6" target="_blank" class="social-icon-btn" aria-label="X (Twitter)">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"></path><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg>
+        </a>
+        <button onclick="copyContractAddress()" class="btn btn-secondary nav-ca-btn">
+          <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 2px;"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> Copy CA
+        </button>
+        <a href="https://raydium.io" target="_blank" class="btn btn-primary nav-buy-btn">Buy Now</a>
+      </div>
+
+      <button class="mobile-toggle" aria-label="Toggle Navigation">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Dropdown Menu -->
+  <div class="mobile-menu-wrapper">
+    <div class="mobile-menu">
+      <a href="#hero" class="mobile-link">Home</a>
+      <a href="#the-bull" class="mobile-link">The Bull</a>
+      <a href="#tokenomics" class="mobile-link">Tokenomics</a>
+      <a href="#roadmap" class="mobile-link">Roadmap</a>
+      <a href="#transparency" class="mobile-link">Transparency</a>
+      <a href="#community" class="mobile-link">Community</a>
+      <div class="mobile-menu-footer">
+        <button onclick="copyContractAddress()" class="btn btn-secondary" style="width: 100%; margin-bottom: 12px;">
+          <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> Copy CA
+        </button>
+        <a href="https://raydium.io" target="_blank" class="btn btn-primary" style="width: 100%;">Buy $NOBULLSHIT</a>
+        <div class="mobile-socials">
+          <a href="https://t.me/NoBullShitSol" target="_blank" class="mobile-social-icon"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg></a>
+          <a href="https://tinyurl.com/5n7bszh6" target="_blank" class="mobile-social-icon"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"></path><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-content reveal">
+        <div class="badge">
+          <span class="badge-pulse"></span>
+          Solana's Most Honest Coin
+        </div>
+        <h1 class="hero-title">
+          NO RUGS. <br>
+          NO SCAMS. <br>
+          <span class="gradient-text glitch-trigger">JUST GAINS.</span>
+        </h1>
+        <p class="hero-description">
+          The market is flooded with utility scams and promise-filled rugs. $NOBULLSHIT is here to tear down the lies. 100% transparent. No-nonsense tokenomics. Built for the ultimate bull stampede.
+        </p>
+        
+        <!-- Contract Address Widget (Occurrence 1 of raw CA) -->
+        <div class="ca-widget">
+          <span class="ca-label">SOLANA CONTRACT ADDRESS:</span>
+          <div class="ca-copy-box">
+            <code id="ca-text">BULLSh1t5555555555555555555555555555555555</code>
+            <button class="copy-btn hover-trigger" onclick="copyContractAddress()" aria-label="Copy Contract Address">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none" class="copy-icon"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none" class="check-icon hidden"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-buttons">
+          <a href="https://raydium.io" target="_blank" class="btn btn-primary btn-large glow-button-red hover-trigger">
+            Buy $NOBULLSHIT <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+          </a>
+          <a href="https://dexscreener.com" target="_blank" class="btn btn-secondary btn-large glow-button-gold hover-trigger">
+            Live Chart <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+          </a>
+        </div>
+      </div>
+      
+      <div class="hero-visual reveal">
+        <div class="logo-wrapper">
+          <img src="logo.png" alt="$NOBULLSHIT Bull Logo" class="hero-logo">
+          <div class="logo-frame-glow"></div>
+          <div class="scanner-line"></div>
+          <div class="orbiting-ring"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Stats Section -->
+  <section id="stats" class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card reveal hover-trigger">
+          <span class="stat-label">Live Price (USD)</span>
+          <div class="stat-value-container">
+            <span class="stat-prefix">$</span>
+            <span class="stat-value" data-target="0.00742" data-decimals="5">0.00000</span>
+          </div>
+          <span class="stat-trend positive">
+            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" style="margin-right: 4px;"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg> +142.8% (24h)
+          </span>
+        </div>
+        <div class="stat-card reveal hover-trigger">
+          <span class="stat-label">Market Capitalization</span>
+          <div class="stat-value-container">
+            <span class="stat-prefix">$</span>
+            <span class="stat-value" data-target="7420000" data-decimals="0">0</span>
+          </div>
+          <span class="stat-trend positive">
+            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" style="margin-right: 4px;"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg> Stampede Ready
+          </span>
+        </div>
+        <div class="stat-card reveal hover-trigger">
+          <span class="stat-label">Locked Liquidity</span>
+          <div class="stat-value-container">
+            <span class="stat-prefix">$</span>
+            <span class="stat-value" data-target="420000" data-decimals="0">0</span>
+          </div>
+          <span class="stat-trend highlight">
+            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" style="margin-right: 4px;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> 100% LP Burned
+          </span>
+        </div>
+        <div class="stat-card reveal hover-trigger">
+          <span class="stat-label">Strong Holders</span>
+          <div class="stat-value-container">
+            <span class="stat-value" data-target="8421" data-decimals="0">0</span>
+          </div>
+          <span class="stat-trend positive">
+            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" style="margin-right: 4px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg> Growing Rapidly
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Bull Lore Section -->
+  <section id="the-bull" class="lore-section">
+    <div class="container">
+      <div class="section-header center reveal">
+        <h2 class="section-title">THE NO <span class="red-text">BULLSHIT</span> LORE</h2>
+        <p class="section-subtitle">Tired of fake utility, soft rugs, and shadow devs? Read the truth.</p>
+      </div>
+      
+      <div class="lore-grid">
+        <div class="lore-image-container reveal">
+          <div class="lore-img-backdrop"></div>
+          <img src="logo.png" alt="The No Bullshit Bull" class="lore-image logo-frame-glow">
+        </div>
+        
+        <div class="lore-content reveal">
+          <h3>THE NO BULLSHIT BULL</h3>
+          <p>
+            In a market filled with cartoon dogs, utility grifters, and dynamic rug-pullers, one beast stood tall, looking at the charts with sheer disgust. He didn't want a "decentralized VPN roadmap." He didn't care about a "web3 game beta" that looks like a 1995 dial-up screen. He wanted one simple, clean thing: **Pure, unadulterated green candles.**
+          </p>
+          <p>
+            This is the **No Bullshit Bull**. With his signature blood-red sash, he charges straight through the over-complicated lies of the crypto space. No marketing fluff, no fake promises. Just an absolute community unit bound by code that cannot be altered, liquidity that cannot be pulled, and a contract that represents true trust.
+          </p>
+          <div class="quote-box">
+            <p>"If they need a 40-page whitepaper to explain why their meme coin has value, they are bullshitting you."</p>
+            <span class="quote-author">— The No Bullshit Bull</span>
+          </div>
+          <a href="https://raydium.io" target="_blank" class="btn btn-primary btn-large glow-button-red hover-trigger">Join the Stampede</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tokenomics Section -->
+  <section id="tokenomics" class="tokenomics-section">
+    <div class="container">
+      <div class="section-header center reveal">
+        <h2 class="section-title">RAW <span class="gold-text">TOKENOMICS</span></h2>
+        <p class="section-subtitle">No taxes. No developer wallets hiding tokens. 100% community distribution.</p>
+      </div>
+
+      <div class="tokenomics-grid">
+        <div class="tok-card reveal" onclick="this.classList.toggle('flipped')">
+          <div class="tok-card-inner">
+            <div class="tok-card-front hover-trigger">
+              <div class="tok-card-icon"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path></svg></div>
+              <h3>TOTAL SUPPLY</h3>
+              <p class="tok-highlight">1,000,000,000</p>
+              <span class="click-hint">Click to flip details</span>
+            </div>
+            <div class="tok-card-back">
+              <h3>Supply Breakdown</h3>
+              <ul>
+                <li><strong>95%</strong> added directly to Liquidity Pool.</li>
+                <li><strong>5%</strong> marketing & listings wallet.</li>
+                <li>No private presale or VC allocations.</li>
+                <li>Completely fair launched.</li>
+              </ul>
+              <span class="click-hint">Click to flip back</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tok-card reveal" onclick="this.classList.toggle('flipped')">
+          <div class="tok-card-inner">
+            <div class="tok-card-front hover-trigger">
+              <div class="tok-card-icon"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="19" y1="5" x2="5" y2="19"></line><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle></svg></div>
+              <h3>TRANSACTION TAX</h3>
+              <p class="tok-highlight">0% BUY / SELL</p>
+              <span class="click-hint">Click to flip details</span>
+            </div>
+            <div class="tok-card-back">
+              <h3>Zero Slippage Bullshit</h3>
+              <ul>
+                <li>Trade without getting sandwich attacked.</li>
+                <li>Keep every decimal of your gains.</li>
+                <li>No hidden tax code, completely standard SPL layout.</li>
+                <li>Maximizes trading efficiency.</li>
+              </ul>
+              <span class="click-hint">Click to flip back</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tok-card reveal" onclick="this.classList.toggle('flipped')">
+          <div class="tok-card-inner">
+            <div class="tok-card-front hover-trigger">
+              <div class="tok-card-icon"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg></div>
+              <h3>LIQUIDITY STATUS</h3>
+              <p class="tok-highlight">100% BURNED</p>
+              <span class="click-hint">Click to flip details</span>
+            </div>
+            <div class="tok-card-back">
+              <h3>Unruggable LP</h3>
+              <ul>
+                <li>All initial LP tokens sent to the Sol incinerator address.</li>
+                <li>Zero percent chance of pool withdrawal.</li>
+                <li>Immutable security forever.</li>
+                <li>Verify directly on Solana Explorer.</li>
+              </ul>
+              <span class="click-hint">Click to flip back</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tok-card reveal" onclick="this.classList.toggle('flipped')">
+          <div class="tok-card-inner">
+            <div class="tok-card-front hover-trigger">
+              <div class="tok-card-icon"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg></div>
+              <h3>CONTRACT AUTHORITY</h3>
+              <p class="tok-highlight">RENOUNCED</p>
+              <span class="click-hint">Click to flip details</span>
+            </div>
+            <div class="tok-card-back">
+              <h3>Community Owned</h3>
+              <ul>
+                <li>Authority keys are completely revoked.</li>
+                <li>No freeze authority (cannot freeze your tokens).</li>
+                <li>No mint authority (cannot print more tokens).</li>
+                <li>The contract remains locked in time.</li>
+              </ul>
+              <span class="click-hint">Click to flip back</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roadmap Section -->
+  <section id="roadmap" class="roadmap-section">
+    <div class="container">
+      <div class="section-header center reveal">
+        <h2 class="section-title">THE <span class="red-text">STAMPEDE</span> PATH</h2>
+        <p class="section-subtitle">A realistic, non-fluff schedule for complete market takeover.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-line"></div>
+        
+        <div class="timeline-item left reveal">
+          <div class="timeline-badge">1</div>
+          <div class="timeline-content hover-trigger">
+            <span class="timeline-phase">PHASE 1</span>
+            <h3>The Uncaging</h3>
+            <p>Fair launching on Solana. 100% LP tokens burned instantly. Ownership renounced. Initial community takeover campaign across X and Telegram. Smart contract verified and indexed on Dextools.</p>
+            <span class="timeline-status completed"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" style="margin-right: 4px;"><polyline points="20 6 9 17 4 12"></polyline></svg> Completed</span>
+          </div>
+        </div>
+
+        <div class="timeline-item right reveal">
+          <div class="timeline-badge">2</div>
+          <div class="timeline-content hover-trigger">
+            <span class="timeline-phase">PHASE 2</span>
+            <h3>The Charging</h3>
+            <p>Targeting top trending charts on Dexscreener. Direct submissions to CoinGecko and CoinMarketCap. Viral memes production, targeted X influencer partnerships with authentic crypto bulls, and first 5,000 holders.</p>
+            <span class="timeline-status active"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" class="spin" style="margin-right: 4px;"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg> In Progress</span>
+          </div>
+        </div>
+
+        <div class="timeline-item left reveal">
+          <div class="timeline-badge">3</div>
+          <div class="timeline-content hover-trigger">
+            <span class="timeline-phase">PHASE 3</span>
+            <h3>The Stampede</h3>
+            <p>Listing on Tier-2 Centralized Exchanges. Large-scale advertising campaigns. Community rewards, massive meme competitions, and expanding the stampede to over 20,000 concurrent holders.</p>
+            <span class="timeline-status planned"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" style="margin-right: 4px;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> Planned</span>
+          </div>
+        </div>
+
+        <div class="timeline-item right reveal">
+          <div class="timeline-badge">4</div>
+          <div class="timeline-content hover-trigger">
+            <span class="timeline-phase">PHASE 4</span>
+            <h3>Total Dominance</h3>
+            <p>Tier-1 Centralized Exchange listings. Global real-world billboards and sponsorship programs. Building the ultimate meme ecosystem without any bullshit projects, establishing $NOBULLSHIT as a top-tier Solana legend.</p>
+            <span class="timeline-status planned"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" style="margin-right: 4px;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> Planned</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transparency Section -->
+  <section id="transparency" class="transparency-section">
+    <div class="container">
+      <div class="transparency-grid">
+        <div class="trans-content reveal">
+          <h2 class="section-title">BUILT ON <span class="gold-text">TRANSPARENCY</span></h2>
+          <p class="trans-description">
+            Trust is earned, not bought. We provide all proof directly. No lockup periods that silently expire, no secret dev distributions, no fake audits. Inspect everything.
+          </p>
+          
+          <div class="security-checklist">
+            <div class="check-item">
+              <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none" class="checked-icon"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              <div>
+                <h4>Rugcheck Rating: Excellent</h4>
+                <p>Zero high-risk issues found in the program authority details.</p>
+              </div>
+            </div>
+            <div class="check-item">
+              <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none" class="checked-icon"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              <div>
+                <h4>100% Burnt Proof</h4>
+                <p>Transaction ID for LP burn is pinned and verifiable on Solana mainnet.</p>
+              </div>
+            </div>
+            <div class="check-item">
+              <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none" class="checked-icon"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              <div>
+                <h4>Program Keys Disabled</h4>
+                <p>Mint authority is set to NULL, preventing token supply inflation.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="explorer-links">
+            <a href="https://solscan.io" target="_blank" class="explorer-btn hover-trigger">
+              <img src="https://solscan.io/favicon.ico" alt="Solscan" onerror="this.src='https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/So11111111111111111111111111111111111111112/logo.png'"> Solscan Explorer
+            </a>
+            <a href="https://dexscreener.com" target="_blank" class="explorer-btn hover-trigger">
+              <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" style="margin-right: 4px;"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg> Dexscreener Chart
+            </a>
+            <a href="https://rugcheck.xyz" target="_blank" class="explorer-btn hover-trigger">
+              <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" style="margin-right: 4px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg> RugCheck Report
+            </a>
+          </div>
+        </div>
+
+        <!-- Terminal Container (Occurrence 2 of raw CA) -->
+        <div class="terminal-container reveal">
+          <div class="terminal-header">
+            <div class="terminal-buttons">
+              <span class="t-btn close"></span>
+              <span class="t-btn minimize"></span>
+              <span class="t-btn expand"></span>
+            </div>
+            <span class="terminal-title">solana-cli --verify-contract</span>
+          </div>
+          <div class="terminal-body">
+            <p class="term-line cmd">$ solana program show BULLSh1t5555555555555555555555555555555555</p>
+            <p class="term-line success">> Fetching contract details for Solana Mainnet...</p>
+            <p class="term-line">> Program ID: BULLSh1t5555555555555555555555555555555555</p>
+            <p class="term-line">> Owner: Solana Token Program</p>
+            <p class="term-line success">> Mint Authority: [NONE] (Renounced)</p>
+            <p class="term-line success">> Freeze Authority: [NONE] (Disabled)</p>
+            <p class="term-line">> Total Supply: 1,000,000,000 $NOBULLSHIT</p>
+            <p class="term-line">> Decimals: 9</p>
+            <p class="term-line cmd">$ solana lp-tokens balance</p>
+            <p class="term-line success">> Balance: 0 (100% of LP burned to 11111111111111111111111111111111)</p>
+            <p class="term-line cmd">$ rugcheck --analyze</p>
+            <p class="term-line highlight">> RATING: Good / Safe (0 risk vectors detected)</p>
+            <p class="term-line blink">_</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Community Section -->
+  <section id="community" class="community-section">
+    <div class="container reveal">
+      <div class="community-card">
+        <div class="community-badge">THE STAMPEDE IS CHARGING</div>
+        <h2>JOIN THE COMMUNITY</h2>
+        <p>No chat bots. No paid hypemen. Just a solid group of bulls driving this project to the moon. Join our social platforms now.</p>
+        
+        <div class="community-links">
+          <a href="https://t.me/NoBullShitSol" target="_blank" class="comm-btn telegram-btn hover-trigger">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" style="margin-right: 6px;"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg> Join Telegram
+          </a>
+          <a href="https://tinyurl.com/5n7bszh6" target="_blank" class="comm-btn twitter-btn hover-trigger">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" style="margin-right: 6px;"><path d="M4 4l11.733 16h4.267l-11.733 -16z"></path><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg> Follow X / Twitter
+          </a>
+        </div>
+
+        <div class="disclaimer-note">
+          <p>Memecoins carry substantial risk. Invest only what you can afford to lose. The No Bullshit Bull is a meme, built for entertainment and true gains, not financial advice.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-brand font-accent">
+        <img src="logo.png" alt="Logo" class="footer-logo">
+        <span>$NOBULLSHIT</span>
+      </div>
+      <p class="footer-copy">© 2026 $NOBULLSHIT. All Rights Reserved. Built for transparency, powered by the community.</p>
+      <div class="footer-links">
+        <a href="#hero">Home</a>
+        <a href="#the-bull">Lore</a>
+        <a href="#tokenomics">Tokenomics</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#transparency">Transparency</a>
+        <a href="#community">Community</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- JavaScript File -->
+  <script src="app.js"></script>
+
+</body>
+</html>
